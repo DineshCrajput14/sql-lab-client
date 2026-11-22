@@ -111,8 +111,13 @@
 
       <tbody>
         <ng-container *ngFor="let test of selectedTests; let i = index">
-          <!-- TEST GROUP HEADER -->
-          <tr class="group-header">
+          <!-- TEST GROUP HEADER: Only when group changes -->
+          <tr
+            class="group-header"
+            *ngIf="
+              i === 0 || test.groupname !== selectedTests[i - 1]?.groupname
+            "
+          >
             <td colspan="3">
               {{ test.groupname }}
             </td>
