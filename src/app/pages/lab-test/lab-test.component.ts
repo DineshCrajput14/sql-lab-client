@@ -190,8 +190,18 @@ export class LabTestComponent implements OnInit {
 
         this.labTests = Array.isArray(records) ? records : [];
 
-        // Automatically populate records using current filters
+        // Apply current filters
         this.showRecords();
+
+        // Automatically select first record in left grid
+        if (this.filteredLabTests.length > 0) {
+          this.selectLabTest(this.filteredLabTests[0]);
+        } else {
+          this.selectedLabTest = null;
+          this.selectedTests = [];
+          this.selectedTest = null;
+          this.selectedTestIndex = -1;
+        }
 
         this.isLoading = false;
       },
@@ -201,6 +211,9 @@ export class LabTestComponent implements OnInit {
 
         this.labTests = [];
         this.filteredLabTests = [];
+
+        this.selectedLabTest = null;
+        this.selectedTests = [];
 
         this.isLoading = false;
 
