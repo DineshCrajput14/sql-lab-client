@@ -1,6 +1,8 @@
 export const environment = {
   production: false,
-  appName: "PMS",
+  apiResponseEncryptionKey:
+    "884e1f936ed4a885055dc4ae9f5f13d393dc219ee5b876361359d75887751ad1",
+  appName: "LABMAN",
   apiBasePath: "https://pms-ztxg.onrender.com/api/",
   env: "dev",
 };

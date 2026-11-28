@@ -8,6 +8,7 @@ import { ErrorInterceptor } from "./interceptors/error.interceptor";
 import { BlobErrorHttpInterceptor } from "./interceptors/blob-error.interceptor";
 import { IdletimeModalComponent } from "./components/idletime-modal.component/idletime-modal-modal.component";
 import { ProgressbarModule } from "ngx-bootstrap/progressbar";
+import { ResponseEncryptionInterceptor } from "./interceptors/response-encryption.interceptor";
 
 @NgModule({
   imports: [CommonModule, HttpClientModule, ProgressbarModule.forRoot()],
@@ -19,6 +20,11 @@ import { ProgressbarModule } from "ngx-bootstrap/progressbar";
     {
       provide: HTTP_INTERCEPTORS,
       useClass: BlobErrorHttpInterceptor,
+      multi: true,
+    },
+    {
+      provide: HTTP_INTERCEPTORS,
+      useClass: ResponseEncryptionInterceptor,
       multi: true,
     },
   ],
